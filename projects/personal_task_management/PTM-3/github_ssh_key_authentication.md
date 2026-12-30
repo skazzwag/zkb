@@ -39,3 +39,58 @@ Host github.com
 ```
 ssh -T git@github.com
 ```
+
+---
+
+## Optional extras and notes
+
+The steps above are the complete straightforward method and work on their own. Everything below is optional.
+
+### Controlling key complexity
+
+The `-b` (bits) flag of `ssh-keygen` controls key size, but only for some key types:
+
+- `ed25519`: fixed at 256-bit (Curve25519), no bits to adjust. This is not a weakness: 256-bit Ed25519 is roughly equivalent in strength to ~3072-bit RSA.
+- `rsa`: fully adjustable, e.g. `ssh-keygen -t rsa -b 3072` (or `-b 4096` for extra margin).
+- `ecdsa`: adjustable curves (256/384/521 bits), rarely the best choice.
+
+GitHub policy in effect since 14 October 2026:
+
+- Newly uploaded RSA keys must be at least 3072 bits.
+- RSA signatures using SHA-1 (the `ssh-rsa` signature type) are being removed on 13 January 2027; modern OpenSSH signs with SHA-2 (`rsa-sha2-256`/`rsa-sha2-512`) automatically.
+- GitHub recommends `ed25519` for all new keys.
+
+More bits rarely make you meaningfully safer: an `ed25519` or 3072-bit RSA key cannot be brute-forced. Real-world compromises come from stolen private key files, phished credentials, or leaked tokens, not from broken key math. An `ed25519` key with a passphrase (below) beats a bigger RSA key.
+
+### Optional extra: protect the key with a passphrase
+
+When Step 1 prompts "Enter passphrase", set a strong one. A stolen `~/.ssh/<ssh-key-file-name>` file is then useless on its own.
+
+### Optional extra: cache the passphrase so you only enter it once
+
+Step 2 starts `ssh-agent` manually, so the passphrase is asked again in each new terminal. To enter it once per session and then interact with GitHub freely (push, pull, fetch) on Ubuntu:
+
+1. Extend the Step 5 block in `~/.ssh/config` so the key loads into the agent automatically on first use:
+
+```
+Host github.com
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/<ssh-key-file-name>
+  AddKeysToAgent yes
+```
+
+2. Reuse a single persistent agent across all terminal sessions with `keychain`:
+
+```
+sudo apt install keychain
+echo 'eval "$(keychain --eval --agents ssh ~/.ssh/<ssh-key-file-name>)"' >> ~/.bashrc
+```
+
+The first GitHub interaction of a session asks for the passphrase once; everything after that is passphrase-free until the next reboot. `keychain` is preferred over `eval "$(ssh-agent -s)"` in `~/.bashrc` because it reuses one agent instead of spawning a new one per shell.
+
+To store the passphrase permanently instead, GNOME Keyring (Ubuntu desktop) can remember it and unlock it at login, trading a little security for convenience.
+
+### Optional extra: hardware token
+
+For the strongest protection, put the key on a hardware token (e.g. a YubiKey) so the private key never sits on disk.
