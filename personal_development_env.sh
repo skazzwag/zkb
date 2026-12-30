@@ -17,12 +17,6 @@ if [ -f ~/.bash_secrets ]; then
 fi
 EOF
 
-# Install alacritty terminal emulator
-# Using snap package as apt version of alacritty is old
-sudo apt install snapd
-# log out and back in (or reboot) so snap's paths are set up correctly
-sudo snap install alacritty --classic
-
 # Install uv package manager for python work
 curl -LsSf https://astral.sh/uv/install.sh | sh
 echo 'eval "$(uv generate-shell-completion bash)"' >> ~/.bashrc
@@ -57,7 +51,7 @@ curl https://install.duckdb.org | sh
 # Add DuckDB latest to path
 export PATH="/home/zak/.duckdb/cli/latest":$PATH
 
-# Install PostgreSQL CLI for version 17
+# Install PostgreSQL CLI
 sudo apt install curl ca-certificates
 sudo install -d /usr/share/postgresql-common/pgdg
 sudo curl -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc --fail \
@@ -68,7 +62,7 @@ sudo sh -c 'echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresq
 
 # Install only the client (no server)
 sudo apt update
-sudo apt install postgresql-client-17
+sudo apt install postgresql-client-18
 
 # Can connect with
 # 1. psql -d mydb -h db.example.com -p 5432 -U myuser
@@ -77,9 +71,6 @@ sudo apt install postgresql-client-17
 
 # Install xclip
 sudo apt install xclip
-
-# Install Midnight Commander
-sudo apt install mc
 
 # Install fzf
 sudo apt install fzf
@@ -135,7 +126,7 @@ git config --global core.pager "hunk pager"
 gh auth login
 
 # Install the skill (user scope recommended)
-gh skill install cli/cli gh --scope user
+gh skill install cli/cli skills/gh --agent mistral-vibe --scope user
 
 # Update the skill after a `gh` release
 gh skill update gh
@@ -152,11 +143,8 @@ cargo install gh-review
 sudo apt update
 sudo apt install nodejs npm
 
-# Install opencode
-curl -fsSL https://opencode.ai/v2/install | bash
-
-# Install altimate-code
-curl -fsSL https://www.altimate.sh/install | bash
+# Install Vibe CLI
+curl -LsSf https://mistral.ai/vibe/install.sh | bash
 
 #########################
 # Linux System Installs #

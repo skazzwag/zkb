@@ -13,5 +13,5 @@
 [gpg]
 	format = ssh
 [user]
-	signingkey = /home/zak/.ssh/github_personal_laptop_commit_signing.pub
+	signingkey = /home/zak/.ssh/github_commit_signing_key_dec_2026.pub
      
