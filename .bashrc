@@ -191,8 +191,11 @@ if ! shopt -oq posix; then
   fi
 fi
 
+# keychain for safe GitHub auth
+eval "$(keychain --eval --quiet --agents ssh ~/.ssh/github_auth_key_dec_2026)" 
+
 # Add shell completions for uv
-. "$HOME/.local/bin/env"
+# . "$HOME/.local/bin/env"
 eval "$(uvx --generate-shell-completion bash)"
 eval "$(uv generate-shell-completion bash)"
 
