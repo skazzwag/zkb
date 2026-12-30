@@ -84,10 +84,12 @@ Host github.com
 
 ```
 sudo apt install keychain
-echo 'eval "$(keychain --eval --agents ssh ~/.ssh/<ssh-key-file-name>)"' >> ~/.bashrc
+echo 'eval "$(keychain --eval --quiet --agents ssh ~/.ssh/<ssh-key-file-name>)"' >> ~/.bashrc
 ```
 
 The first GitHub interaction of a session asks for the passphrase once; everything after that is passphrase-free until the next reboot. `keychain` is preferred over `eval "$(ssh-agent -s)"` in `~/.bashrc` because it reuses one agent instead of spawning a new one per shell.
+
+`--quiet` (short form `-q`) makes keychain print only warnings, errors, and required prompts. This stops the "Found existing agent" message appearing every time a new terminal tab is opened, while the passphrase prompt still appears when genuinely needed. Optionally add `--quick` (`-Q`) as well: it skips re-verifying the key list when an agent is already running, so new tabs open faster and multiple tabs do not wait on each other.
 
 To store the passphrase permanently instead, GNOME Keyring (Ubuntu desktop) can remember it and unlock it at login, trading a little security for convenience.
 
