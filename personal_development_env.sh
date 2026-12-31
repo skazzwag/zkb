@@ -186,5 +186,9 @@ sudo dpkg -i ./protonvpn-stable-release_1.0.10_all.deb && sudo apt update
 sudo apt install proton-vpn-gnome-desktop
 sudo apt install gnome-shell-extension-appindicator gnome-shell-extension-prefs
 
+# Get learning harness 
+wget https://github.com/amosblomqvist/learnharness/releases/download/v0.9.3/LearnHarness-0.9.3-amd64.deb
+sudo dpkg -i ./LearnHarness-0.9.3-amd64.deb && sudo apt update
+
 # Install GNU stow for dotfile syncing dotfiles (do at the end!)
 sudo apt install stow
